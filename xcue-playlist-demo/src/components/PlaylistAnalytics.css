@@ -1,0 +1,314 @@
+.playlist-analytics {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  width: 800px;
+  height: 180px;
+  background: linear-gradient(135deg, rgba(10, 10, 10, 0.95), rgba(26, 26, 46, 0.95));
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(120, 119, 198, 0.3);
+  border-radius: 16px;
+  box-shadow: 
+    0 16px 64px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  z-index: 999;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+.analytics-header {
+  padding: 12px 20px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.analytics-header h3 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.metric-selector {
+  display: flex;
+  gap: 6px;
+}
+
+.metric-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.metric-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.metric-btn.active {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.metric-btn-icon {
+  font-size: 12px;
+}
+
+.metric-btn-label {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.chart-container {
+  padding: 12px 20px;
+  height: calc(100% - 100px);
+  position: relative;
+}
+
+.chart-background {
+  position: relative;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.grid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+}
+
+.grid-label {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(10, 10, 10, 0.8);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+.chart-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-chart-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.empty-icon {
+  font-size: 32px;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.chart-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.chart-line {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: drawLine 1s ease-out;
+}
+
+@keyframes drawLine {
+  0% { stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+  100% { stroke-dasharray: 1000; stroke-dashoffset: 0; }
+}
+
+.chart-point {
+  animation: pointAppear 0.5s ease-out;
+  cursor: pointer;
+}
+
+.chart-point:hover {
+  r: 6;
+  transition: r 0.2s ease;
+}
+
+.chart-point-hover {
+  cursor: pointer;
+}
+
+.chart-point-hover:hover + .chart-point {
+  r: 6;
+}
+
+@keyframes pointAppear {
+  0% { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.chart-area-fill {
+  opacity: 0.6;
+  animation: fillAppear 1s ease-out 0.5s both;
+}
+
+@keyframes fillAppear {
+  0% { opacity: 0; }
+  100% { opacity: 0.6; }
+}
+
+.track-labels {
+  display: flex;
+  position: relative;
+  margin-top: 8px;
+  height: 35px;
+}
+
+.track-label {
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+  min-width: 80px;
+}
+
+.track-position {
+  width: 20px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 auto 4px;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+.track-name {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-value {
+  font-size: 10px;
+  font-weight: 700;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+.analytics-stats {
+  display: flex;
+  gap: 12px;
+  padding: 8px 20px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-card {
+  flex: 1;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+.trend-indicator {
+  font-size: 16px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .playlist-analytics {
+    width: 350px;
+    height: 240px;
+  }
+  
+  .chart-container {
+    height: calc(100% - 120px);
+  }
+  
+  .chart-background {
+    height: 100px;
+  }
+}
+
+@media (max-width: 900px) {
+  .playlist-analytics {
+    position: relative;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    margin: 20px 0;
+  }
+}
+
+/* Entry animation */
+.playlist-analytics {
+  animation: slideInLeft 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
